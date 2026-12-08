@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hatch Dev · Demos</title>
+<meta name="description" content="Hatch Dev demo websites, hosted on GitHub Pages.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ECE6DC">
+<!--
+  Colour method: accent-pop (see kit3d/COLOUR-RULES.md).
+  Neutral two-colour base: cream #ECE6DC (background, ~60%) + ink #050505 (type, rules, footer ~30%).
+  One accent: burnt orange #D8430B (complement of the cream's hue on the digital wheel), used only on the
+  two headline words "DEMO" / "SITES". Tiles, links and hovers stay in the base (ink/cream).
+  Contrast: ink on cream 16.4:1, accent on cream 3.6:1 (display size, passes AA large text), muted #4A463F on cream 7.6:1.
+-->
+<style>
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-normal-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url(assets/fonts/Jost-normal-300-600.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/JetBrainsMono-normal-400.woff2) format("woff2");font-display:swap}
+:root{--bg:#ECE6DC;--ink:#050505;--muted:#4A463F;--line:rgba(5,5,5,.18);--accent:#D8430B}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.hero{padding:clamp(48px,9vw,120px) 0 clamp(36px,6vw,72px)}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(72px,17vw,240px);line-height:.86;letter-spacing:-.02em;margin:0}
+h1 .accent{color:var(--accent);font-style:italic}
+.lede{max-width:560px;margin:28px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,40px) clamp(18px,2.4vw,32px);padding-bottom:clamp(56px,8vw,110px)}
+.tile{display:block;text-decoration:none}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:#111;border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .shot img,.tile:focus-visible .shot img{transform:scale(1.035)}
+.tile:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:14px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+.meta h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);margin:0;line-height:1}
+.num{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.desc{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.open{display:inline-block;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px}
+footer{border-top:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+footer a{text-underline-offset:3px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span>Hatch Dev</span><span>Demo archive</span></header>
+  <section class="hero">
+    <p class="kicker">Six demo websites · no expiry</p>
+    <h1>DEMO<br><span class="accent">SITES</span></h1>
+    <p class="lede">Every Hatch Dev demo in one place, served from GitHub Pages. Pick a tile to open it.</p>
+  </section>
+  <main class="grid">
+    <a class="tile" href="power-play/">
+      <div class="shot"><img src="assets/thumbs/power-play.webp" alt="Power Play oil-painting presentation site" width="960" height="600"></div>
+      <div class="meta"><h2>Power Play</h2><span class="num">01 / 06</span></div>
+      <p class="desc">Oil-painting presentation studio, told slide by slide.</p>
+      <span class="open">Open site →</span>
+    </a>
+    <a class="tile" href="supercars/">
+      <div class="shot"><img src="assets/thumbs/supercars.webp" alt="APEX Garage supercar showcase" width="960" height="600" loading="lazy"></div>
+      <div class="meta"><h2>Supercar showcase</h2><span class="num">02 / 06</span></div>
+      <p class="desc">APEX Garage: six 3D supercars, rev sounds and a rev bay.</p>
+      <span class="open">Open site →</span>
+    </a>
+    <a class="tile" href="leadhunter-demo/">
+      <div class="shot"><img src="assets/thumbs/leadhunter-demo.webp" alt="LeadHunter AI demo dashboard" width="960" height="600" loading="lazy"></div>
+      <div class="meta"><h2>LeadHunter demo</h2><span class="num">03 / 06</span></div>
+      <p class="desc">Futuristic system entrance into a demo dashboard. Fictional data.</p>
+      <span class="open">Open site →</span>
+    </a>
+    <a class="tile" href="tcr-sampling/">
+      <div class="shot"><img src="assets/thumbs/tcr-sampling.webp" alt="TCR Sampling sample book site" width="960" height="600" loading="lazy"></div>
+      <div class="meta"><h2>TCR Sampling</h2><span class="num">04 / 06</span></div>
+      <p class="desc">Fabric sample books, a 3D book and a live configurator.</p>
+      <span class="open">Open site →</span>
+    </a>
+    <a class="tile" href="porsche-gt4rs/">
+      <div class="shot"><img src="assets/thumbs/porsche-gt4rs.webp" alt="Porsche 718 Cayman GT4 RS concept" width="960" height="600" loading="lazy"></div>
+      <div class="meta"><h2>Porsche Cayman GT4 RS</h2><span class="num">05 / 06</span></div>
+      <p class="desc">Scroll-driven 3D GT4 RS with paint changes.</p>
+      <span class="open">Open site →</span>
+    </a>
+    <a class="tile" href="striv/">
+      <div class="shot"><img src="assets/thumbs/striv.webp" alt="Striv 3D store demo" width="960" height="600" loading="lazy"></div>
+      <div class="meta"><h2>Striv</h2><span class="num">06 / 06</span></div>
+      <p class="desc">3D pre-workout tub split and floating apparel showcase.</p>
+      <span class="open">Open site →</span>
+    </a>
+  </main>
+</div>
+<footer><div class="wrap"><span>Hatch Dev · demo concepts</span><span>Asset credits are listed in each site's CREDITS file</span></div></footer>
+</body>
+</html>

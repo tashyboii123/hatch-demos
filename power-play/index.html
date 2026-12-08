@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Power Play · Presentations that hold the room (demo concept)</title>
+<meta name="description" content="Power Play — a demo concept for a presentation studio, painted in oils. Concept site by Hatch Dev.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b3a9e">
+<link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  (function(){var q=new URLSearchParams(location.search);var lite=q.get('lite')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(lite)document.documentElement.classList.add('lite');
+  var m=Math.min(innerWidth,innerHeight)<820||innerWidth<900;document.documentElement.classList.add(m?'tier-m':'tier-d');})();
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-word">Power <em>Play</em></div>
+  <div class="loader-bar"><i></i></div>
+  <div class="loader-meta mono">Priming the canvas <span id="loadpct">0</span>%</div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#s1" data-goto="0" aria-label="Power Play home">Power <em>Play</em></a>
+  <nav class="nav-links mono" aria-label="Sections">
+    <a href="#s3" data-goto="2">How it works</a>
+    <a href="#s4" data-goto="3">Templates</a>
+    <a href="#s7" data-goto="6">Pricing</a>
+    <a href="#s8" data-goto="7">FAQ</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#s9" data-goto="8">Start a deck</a>
+</header>
+
+<div class="hud mono" aria-hidden="false">
+  <div class="hud-count"><span>Slide</span> <b id="slideNo">01</b> <span>/ 09</span> <span class="hud-title" id="slideTitle">Title</span></div>
+  <div class="hud-ticks" id="ticks" role="tablist" aria-label="Jump to slide"></div>
+  <div class="hud-present"><span class="kbd">←</span><span class="kbd">→</span> <button id="presentBtn" class="present-btn" type="button">Present</button></div>
+</div>
+
+<main id="deck">
+
+  <!-- 01 TITLE -->
+  <section class="slide" id="s1" data-title="Title" data-tall="1.6">
+    <div class="pin">
+      <div class="content hero-c">
+        <p class="label mono">Presentation studio <i class="dash"></i> Demo concept</p>
+        <h1 class="display hero-title"><span class="line">Power</span> <span class="line"><em class="accent-word">Play</em></span></h1>
+        <p class="lede">Decks that hold the room. Write your story once; Power Play stages it scene by scene, like a painting that moves.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#s9" data-goto="8">Start a deck <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#s3" data-goto="2">See how it works</a>
+        </div>
+      </div>
+      <div class="scroll-cue mono" aria-hidden="true"><i></i> Scroll, or press → to advance</div>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEM -->
+  <section class="slide" id="s2" data-title="The problem" data-tall="1.7">
+    <div class="pin">
+      <div class="content problem-c">
+        <p class="label mono">02 <i class="dash"></i> The problem</p>
+        <h2 class="display h2">Nobody remembers<br><em>slide fourteen.</em></h2>
+        <p class="body">Walls of bullet points. Six fonts. A room that checked out somewhere around the agenda. Most decks are built to be read, not felt.</p>
+        <ul class="problem-list mono">
+          <li><span>×</span> 40 slides, no story</li>
+          <li><span>×</span> Every slide shouting at once</li>
+          <li><span>×</span> Templates that look like everyone else's</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 HOW -->
+  <section class="slide" id="s3" data-title="How it works" data-tall="2">
+    <div class="pin">
+      <div class="content how-c">
+        <div class="paper">
+          <p class="label mono ink">03 <i class="dash"></i> How it works</p>
+          <h2 class="display h2 ink">From rough notes<br>to a <em>standing ovation</em></h2>
+          <ol class="steps">
+            <li><span class="num">I.</span><div><h3>Write</h3><p>Paste notes, a doc or a bullet-point mess. Power Play finds the story inside it.</p></div></li>
+            <li><span class="num">II.</span><div><h3>Stage</h3><p>Every idea becomes its own scene, one focal point per slide, with type, colour and pacing set for you.</p></div></li>
+            <li><span class="num">III.</span><div><h3>Perform</h3><p>Present from any browser, with presenter notes, a timer and your phone as the clicker.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 TEMPLATES -->
+  <section class="slide" id="s4" data-title="Templates" data-tall="2">
+    <div class="pin">
+      <div class="content tpl-c">
+        <p class="label mono">04 <i class="dash"></i> The template hall</p>
+        <h2 class="display h2">A gallery of <em>openings</em></h2>
+        <div class="chips mono" role="group" aria-label="Filter templates">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="pitch">Pitch</button>
+          <button class="chip" data-f="report">Report</button>
+          <button class="chip" data-f="talk">Talk</button>
+        </div>
+        <div class="tpl-row" id="tplRow"></div>
+        <p class="hint mono">Drag or scroll sideways · tap a frame to preview</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FEATURES CONSTELLATION -->
+  <section class="slide" id="s5" data-title="Presenter tools" data-tall="2">
+    <div class="pin">
+      <div class="content feat-c">
+        <p class="label mono">05 <i class="dash"></i> Presenter tools</p>
+        <h2 class="display h2">Everything you need<br>is <em>written in the stars</em></h2>
+        <p class="body small">Hover or tap a star.</p>
+      </div>
+      <div class="constellation" id="constellation">
+        <svg class="con-lines" id="conLines" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="star-card glass" id="starCard" role="status" aria-live="polite"><p class="mono label-s" id="starKick">Feature</p><h3 id="starTitle">Presenter view</h3><p id="starText"></p></div>
+    </div>
+  </section>
+
+  <!-- 06 SPOTLIGHT -->
+  <section class="slide" id="s6" data-title="Spotlight" data-tall="1.8">
+    <div class="pin">
+      <div class="spot-word display" aria-hidden="true">One <em>focus</em></div>
+      <div class="laurel-wrap" aria-hidden="true">
+        <div class="halo"></div>
+        <img class="laurel" id="laurel" alt="" width="900" height="900">
+      </div>
+      <div class="content spot-c">
+        <p class="label mono">06 <i class="dash"></i> Spotlight</p>
+        <h2 class="display h3">One idea per slide.<br>One colour that matters.</h2>
+        <p class="body">Spotlight builds every slide from two calm colours and one accent taken from across the colour wheel, placed on the single thing you want the room to look at.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PRICING -->
+  <section class="slide" id="s7" data-title="Pricing" data-tall="1.7">
+    <div class="pin">
+      <div class="content price-c">
+        <p class="label mono">07 <i class="dash"></i> Pricing <span class="demo-tag">Illustrative demo prices</span></p>
+        <h2 class="display h2">Pick your <em>pedestal</em></h2>
+        <div class="bill mono" role="group" aria-label="Billing period">
+          <button class="chip on" data-bill="m">Monthly</button><button class="chip" data-bill="y">Yearly · save 20%</button>
+        </div>
+        <div class="plans">
+          <article class="plan paper">
+            <p class="mono label-s ink">Sketch</p>
+            <p class="price ink"><span data-m="£0" data-y="£0">£0</span><small>/forever</small></p>
+            <ul><li>3 decks</li><li>Core templates</li><li>Share by link</li><li>Power Play watermark</li></ul>
+            <a class="btn btn-ink" href="#s9" data-goto="8">Start free</a>
+          </article>
+          <article class="plan paper featured">
+            <p class="mono label-s ink">Studio <span class="pop">Most chosen</span></p>
+            <p class="price ink"><span data-m="£9" data-y="£7">£9</span><small>/month</small></p>
+            <ul><li>Unlimited decks</li><li>Full template hall</li><li>Brand kit &amp; Spotlight</li><li>Presenter view &amp; phone clicker</li></ul>
+            <a class="btn btn-gold" href="#s9" data-goto="8">Choose Studio</a>
+          </article>
+          <article class="plan paper">
+            <p class="mono label-s ink">Atelier</p>
+            <p class="price ink"><span data-m="£19" data-y="£15">£19</span><small>/seat/month</small></p>
+            <ul><li>Everything in Studio</li><li>Shared team library</li><li>Live Q&amp;A and polls</li><li>Viewer analytics</li></ul>
+            <a class="btn btn-ink" href="#s9" data-goto="8">Talk to us</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 FAQ -->
+  <section class="slide" id="s8" data-title="FAQ" data-tall="1.8">
+    <div class="pin">
+      <div class="content faq-c">
+        <div class="paper faq-paper">
+          <p class="label mono ink">08 <i class="dash"></i> Asked before</p>
+          <h2 class="display h2 ink">Questions from<br>the <em>front row</em></h2>
+          <div class="faq" id="faq">
+            <details open><summary>Can I bring my PowerPoint or Google Slides deck?</summary><p>That's the idea: import a .pptx or Slides file and Power Play restages it, keeping your words and swapping the clutter for scenes.</p></details>
+            <details><summary>Do I need to install anything?</summary><p>No. Decks are built and presented in the browser, and you can export to PDF or .pptx when a client insists.</p></details>
+            <details><summary>Will my decks all look the same?</summary><p>Each deck gets its own palette from your brand colours, using the two-colours-plus-one-accent rule, so they feel related but never identical.</p></details>
+            <details><summary>Can I present offline?</summary><p>Yes, in this concept: download a presenter pack before you go on stage and it runs without Wi-Fi.</p></details>
+          </div>
+          <svg class="faq-wire" id="faqWire" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 CLOSING -->
+  <section class="slide" id="s9" data-title="Begin" data-tall="1.6">
+    <div class="pin">
+      <div class="unveil-mark" id="unveilMark" aria-hidden="true"><span class="display">Power <em>Play</em></span><span class="mono">Your next deck, unveiled</span></div>
+      <div class="content close-c">
+        <form class="signup glass" id="signup" novalidate>
+          <p class="mono label-s">Early access <i class="dash"></i> demo form</p>
+          <label class="field"><span class="mono">Your name</span><input name="name" autocomplete="name" placeholder="Ada Lovelace"></label>
+          <label class="field"><span class="mono">Work email</span><input name="email" type="email" autocomplete="email" placeholder="ada@studio.com"></label>
+          <button class="btn btn-gold" type="submit">Request an invite <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <footer class="foot mono">
+        <span>Demo concept by Hatch Dev. Power Play is a fictional product; features and prices are illustrative.</span>
+        <span>Artwork generated for this demo · <a href="credits.html">Credits</a></span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="preview" id="preview" hidden>
+  <div class="preview-inner">
+    <div class="preview-slide" id="previewSlide"></div>
+    <button class="btn btn-ghost preview-close" id="previewClose" type="button">Close · Esc</button>
+  </div>
+</div>
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

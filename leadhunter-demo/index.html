@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="robots" content="noindex, nofollow">
+<title>LeadHunter AI · System entrance (demo)</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  // lite mode: ?lite=1, reduced motion, or no WebGL2 float render targets (checked again in fluid.js)
+  (function(){var q=new URLSearchParams(location.search),lite=q.get('lite')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!lite){try{var c=document.createElement('canvas').getContext('webgl2');if(!c||!c.getExtension('EXT_color_buffer_float'))lite=true;}catch(e){lite=true;}}
+  if(q.get('lite')==='0')lite=false;
+  document.documentElement.classList.toggle('lite',lite);window.__LITE__=lite;
+  if(q.get('enter')==='1')document.documentElement.classList.add('entered');})();
+</script>
+</head>
+<body>
+<div class="demo-ribbon">Demo concept by Hatch Dev · fictional data · not connected to the live LeadHunter AI app</div>
+
+<!-- ============ ENTRANCE ============ -->
+<section id="hero" aria-label="LeadHunter AI system entrance">
+  <canvas id="fluid" aria-hidden="true"></canvas>
+  <div class="lite-stage" aria-hidden="true">
+    <div class="lite-grid"></div>
+    <div class="lite-word"><span class="lw-icon"><i></i></span><b>LEADHUNTER<em> AI</em></b><small>FIND YOUR NEXT CLIENT</small></div>
+  </div>
+  <div class="hud">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <pre id="boot" class="boot"></pre>
+    <div class="hud-tr mono"><span>SYS://LEADHUNTER-AI</span><span id="coords">X 0000 · Y 0000</span><span>SANDBOX · DEMO DATA</span></div>
+    <div class="hud-bottom">
+      <div class="meter mono"><span id="hint">MOVE TO REVEAL THE SIGNAL</span><div class="bar"><i id="meterBar"></i></div><span id="meterPct">000%</span></div>
+      <button id="enterBtn" class="enter-btn" type="button"><span class="eb-ring"></span>Enter system</button>
+    </div>
+    <div class="scanbar"></div>
+  </div>
+  <h1 class="sr-only">LeadHunter AI. Find businesses that could benefit from a better website.</h1>
+</section>
+
+<!-- ============ APP (demo) ============ -->
+<main id="app" aria-label="LeadHunter AI demo dashboard">
+  <header class="topbar">
+    <a class="brand" href="#dash"><span class="logo"><i></i></span><span>LeadHunter <em>AI</em></span></a>
+    <span class="demo-chip mono">DEMO MODE · FICTIONAL DATA</span>
+    <nav><a href="#dash">Hunt</a><a href="#pipeline">Pipeline</a><a href="#features">System</a><button id="replay" type="button" class="ghost">Replay entrance</button></nav>
+  </header>
+
+  <section id="dash" class="wrap">
+    <div class="dash-head">
+      <div><p class="eyebrow mono">// OPERATOR CONSOLE</p><h2>Find your next client</h2><p class="sub">Find businesses that could benefit from a better website.</p></div>
+      <div class="stats" id="stats">
+        <div class="stat"><b data-k="found">0</b><span>Businesses scanned</span></div>
+        <div class="stat"><b data-k="nosite">0</b><span>No website</span></div>
+        <div class="stat"><b data-k="email">0</b><span>Public email</span></div>
+        <div class="stat"><b data-k="pitched">0</b><span>Pitched</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <form class="card search" id="search" autocomplete="off" onsubmit="return false">
+        <div class="radar" aria-hidden="true"><i class="sweep"></i><i class="r1"></i><i class="r2"></i><i class="r3"></i><span class="blips"></span></div>
+        <label>Location<input id="loc" value="Manchester" maxlength="40"></label>
+        <div class="seg" role="radiogroup" aria-label="Category">
+          <button type="button" class="on" data-cat="barber">Barbers</button><button type="button" data-cat="hair">Hair salons</button><button type="button" data-cat="nails">Nail salons</button>
+        </div>
+        <label class="tog"><input type="checkbox" id="noSite" checked><i></i>No website only</label>
+        <label class="tog"><input type="checkbox" id="hasEmail" checked><i></i>Public email listed</label>
+        <button id="hunt" class="primary" type="button">Start hunt</button>
+        <p class="log mono" id="log">Ready. Searches run on demo data in your browser.</p>
+      </form>
+
+      <div class="card table-card">
+        <div class="tc-head"><h3>Saved prospects</h3><span class="mono small" id="count">0 leads</span></div>
+        <div class="table-scroll">
+          <table id="leads"><thead><tr><th>Business</th><th>Area</th><th>Website check</th><th>Contact</th><th>Fit</th><th>Stage</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+        <p class="empty mono" id="empty">Run a hunt to fill this table with example leads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline" class="wrap">
+    <p class="eyebrow mono">// PITCH PIPELINE</p><h2>Every lead, one board</h2>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section id="features" aria-label="System modules">
+    <div class="cyl-pin">
+      <div class="cyl-copy"><p class="eyebrow mono">// SYSTEM MODULES</p><h2>Inside the hunt</h2><p class="sub">Scroll to rotate.</p></div>
+      <div class="cyl-stage"><div class="cyl" id="cyl"></div></div>
+    </div>
+  </section>
+
+  <section id="lock" aria-label="Target lock">
+    <div class="lock-clip" id="lockClip">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="lock-copy"><p class="eyebrow mono">// TARGET LOCK</p><h2>Locked on. Ready to pitch.</h2><p class="sub">Move through the field. It always reforms.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Demo concept by Hatch Dev.</b> Every business, email and number on this page is made-up example data (emails use the reserved <span class="mono">.example</span> domain, phones use Ofcom's 07700 900 drama range). This page runs entirely in your browser and doesn't connect to, sign in to or change the live LeadHunter AI app.</p>
+    <p class="small">Fluid reveal: custom WebGL2 stable-fluids solver. Animation: GSAP. Fonts: Space Grotesk, DM Sans, Share Tech Mono (SIL OFL). See CREDITS.md.</p>
+  </footer>
+</main>
+
+<!-- review drawer -->
+<aside id="drawer" aria-hidden="true">
+  <div class="dr-in">
+    <button class="dr-x" type="button" aria-label="Close">×</button>
+    <p class="eyebrow mono">// REVIEW LEAD · DEMO</p>
+    <h3 id="drName"></h3><p class="mono small" id="drMeta"></p>
+    <div class="dr-block"><h4>Basic website check</h4><ul id="drCheck"></ul></div>
+    <div class="dr-block"><h4>Website ideas</h4><ul id="drIdeas" class="chips"></ul><button type="button" class="ghost" id="copyIdeas">Copy ideas</button></div>
+    <div class="dr-block"><h4>Contact</h4><p id="drContact" class="mono small"></p></div>
+    <button type="button" class="primary" id="drAdvance">Move to next stage</button>
+  </div>
+</aside>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="fluid.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

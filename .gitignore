@@ -1,0 +1,8 @@
+ACCESS.txt
+.env
+.env.*
+*.pem
+*.key
+site-url.txt
+STATUS.md
+*.log

@@ -1,0 +1,11 @@
+/* TCR Sampling overrides on top of kit/style.css */
+:root{--giant-style:italic;--giant-weight:300;--giant-size:19vw}
+.brand-logo{height:38px}
+.brand-mark{display:none}
+.hero-kicker{color:var(--muted)}
+.giant span{filter:drop-shadow(0 20px 60px rgba(201,164,92,.18))}
+.tile-media{background:#e9e1d3}
+.tile-media > img{object-fit:cover}
+.banner .b-img{background:#fff}
+@media (max-width:760px){:root{--giant-size:21vw}.brand-logo{height:30px}}
+@media (max-width:760px){.mini-card{display:none}}

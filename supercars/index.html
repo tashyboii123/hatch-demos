@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APEX Garage · Supercar showcase (demo concept by Hatch Dev)</title>
+<meta name="description" content="An interactive 3D supercar garage. Spin six supercars, rev their engines and pick your favourite. Demo concept by Hatch Dev.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="preload" href="fonts/Archivo-100_900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="gl-wrap" aria-hidden="true"><canvas id="gl"></canvas><div class="vignette"></div></div>
+
+<!-- Intro: liquid cursor reveal -->
+<section id="intro" aria-label="Intro">
+  <canvas id="fluid"></canvas>
+  <div class="intro-ui">
+    <p class="intro-kicker emb-small">Hatch Dev · Supercar showcase</p>
+    <p class="intro-hint" id="introHint">Move your cursor to uncover the garage</p>
+    <button class="btn-accent btn-press" id="enterBtn" type="button"><span>Enter the garage</span></button>
+    <div class="load-bar" aria-hidden="true"><i id="loadBar"></i></div>
+  </div>
+</section>
+
+<header class="nav" id="nav">
+  <a class="logo emb-text" href="#top" aria-label="APEX Garage home">APEX<span>GARAGE</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#showroom">Showroom</a><a href="#picker">Pick</a><a href="#bay">Rev bay</a>
+  </nav>
+  <button class="btn-plate" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute engine sound"><span class="ico" aria-hidden="true"></span><span class="lbl">Sound on</span></button>
+</header>
+
+<main id="top">
+  <section id="hero" class="panel-hero">
+    <div class="hero-copy">
+      <p class="plate-label deboss">Six machines · one garage</p>
+      <h1 class="hero-title emb-text">Feel every<br><em>rev.</em></h1>
+      <p class="hero-sub">Spin six supercars in real-time 3D, hold to rev their engines, and pick the one you’d park at home.</p>
+      <a class="btn-accent btn-press" href="#showroom"><span>Start the tour</span></a>
+    </div>
+    <div class="scroll-cue"><span></span>Scroll</div>
+  </section>
+
+  <section id="showroom" aria-label="Showroom">
+    <div class="sticky">
+      <div class="car-panels" id="carPanels"></div>
+      <div class="dots" id="dots" role="tablist" aria-label="Cars"></div>
+    </div>
+  </section>
+
+  <section id="warp" aria-label="Warp transition">
+    <div class="sticky warp-sticky"><p class="warp-text emb-text" id="warpText">Engage<br><em>hyperdrive</em></p></div>
+  </section>
+
+  <section id="particles" aria-label="Particles">
+    <div class="sticky"><div class="pt-copy"><p class="plate-label deboss">Built from light</p><h2 class="sec-title emb-text" id="ptTitle">Taken apart.<br>Put back together.</h2></div></div>
+  </section>
+
+  <section id="picker" aria-label="Pick a car">
+    <div class="picker-head"><p class="plate-label deboss">The line-up</p><h2 class="sec-title emb-text">Pick your <em>machine</em></h2><p class="sec-sub">Drag or swipe the drum. Tap a card to send that car to the rev bay.</p></div>
+    <div class="drum-stage" id="drumStage"><div class="drum" id="drum"></div></div>
+    <div class="drum-ctrl"><button class="btn-plate" id="drumPrev" type="button" aria-label="Previous car">‹</button><button class="btn-plate" id="drumNext" type="button" aria-label="Next car">›</button></div>
+  </section>
+
+  <section id="bay" aria-label="Rev bay">
+    <div class="bay-reveal" id="bayReveal">
+      <div class="bay-curtain" aria-hidden="true"></div>
+      <div class="bay-inner">
+        <div class="bay-copy">
+          <p class="plate-label deboss">Rev bay</p>
+          <h2 class="sec-title emb-text"><span id="bayMake">Porsche</span> <em id="bayName">911</em></h2>
+          <p class="sec-sub">Hold the button to rev. Click the cones to knock them about.</p>
+        </div>
+        <div class="tach deboss-dial" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs>
+            <path class="tach-track" d="M38 150 A78 78 0 1 1 162 150" />
+            <path class="tach-fill" id="tachFill" d="M38 150 A78 78 0 1 1 162 150" />
+            <g id="tachTicks"></g>
+            <line id="tachNeedle" x1="100" y1="100" x2="100" y2="34" />
+            <circle cx="100" cy="100" r="9" class="tach-hub"/>
+          </svg>
+          <div class="tach-read"><b id="tachRpm">0</b><span>rpm</span></div>
+        </div>
+        <button class="rev-btn btn-accent btn-press big" id="bayRev" type="button" aria-label="Hold to rev"><span>Hold to rev</span></button>
+        <p class="sound-cred" id="baySound"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-plate deboss-plate">
+      <p class="foot-brand emb-text">APEX<span>GARAGE</span></p>
+      <p><strong>Demo concept by Hatch Dev, not affiliated with any manufacturer.</strong> All makes, model names and badges belong to their owners and are used only to describe the cars.</p>
+      <details><summary>Credits &amp; licences</summary><div id="credits"></div></details>
+      <p class="foot-small">Quality: <a href="?">Auto</a> · <a href="?lite=1">Lite mode</a></p>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="fluid.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

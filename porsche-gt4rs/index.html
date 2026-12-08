@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>718 Cayman GT4 RS · Born in Weissach (concept by Hatch Dev)</title>
+<meta name="description" content="An unofficial, scroll-driven 3D concept site for the Porsche 718 Cayman GT4 RS. Built by Hatch Dev.">
+<meta name="theme-color" content="#ece9e3">
+<link rel="preload" href="models/gt4rs.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="ld-mark">GT4<span>RS</span></div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-pct mono"><b>0</b>%</div>
+  </div>
+</div>
+
+<div id="bg" aria-hidden="true"><div class="bg-grad"></div><div class="bg-grain"></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="#top" class="brand" aria-label="GT4 RS concept home">
+    <span class="brand-mark">GT4&nbsp;RS</span>
+    <span class="brand-sub">a Hatch Dev concept</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#drive">Aero</a><a href="#colours">Colours</a><a href="#weissach">Weissach</a><a href="#performance">Performance</a><a href="#gallery">Gallery</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="#gallery" class="pill ghost">View gallery</a>
+    <a href="#cta" class="pill solid">Book a drive</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 01 HERO: giant type behind, car (WebGL) in front, floating card -->
+  <section id="hero" class="hero">
+    <div class="hero-back" aria-hidden="true">
+      <div class="hero-kicker mono">718 · Weissach · 9,000 rpm</div>
+      <h1 class="giant"><span class="g-l">GT4</span><span class="g-r">RS</span></h1>
+    </div>
+    <div class="hero-front">
+      <div class="hero-copy">
+        <p class="eyebrow">Porsche 718 Cayman GT4 RS</p>
+        <p class="lede">The first mid-engined 718 to wear the RS badge. Naturally aspirated, built around the driver, and happiest at 9,000&nbsp;rpm.</p>
+        <div class="row">
+          <a href="#cta" class="pill solid">Book a test drive</a>
+          <a href="#drive" class="pill ghost">Explore</a>
+        </div>
+      </div>
+      <aside class="mini-card float-a" aria-label="Weissach package">
+        <img src="img/p08.webp" alt="Cayman GT4 RS in green with Weissach package" loading="eager">
+        <div>
+          <b>Weissach Package</b>
+          <span>Carbon, titanium, magnesium</span>
+        </div>
+        <a href="#weissach" class="mini-go" aria-label="See the Weissach package">→</a>
+      </aside>
+      <div class="scroll-hint mono"><i></i>Scroll to start the engine</div>
+    </div>
+  </section>
+
+  <!-- 02 DRIVE: pinned scroll-scrubbed camera flight with floating spec cards -->
+  <section id="drive" class="drive">
+    <div class="drive-pin">
+      <div class="chapters">
+        <div class="chapter" data-ch="0">
+          <span class="ch-n mono">01 / Aero</span>
+          <h2 class="ch-h">Pressed into<br><em>the tarmac.</em></h2>
+          <p>Front diffuser, new spoiler lip with side blades and a vented bonnet. In Performance mode it makes about 25% more downforce than the GT4.</p>
+        </div>
+        <div class="chapter" data-ch="1">
+          <span class="ch-n mono">02 / Breathe</span>
+          <h2 class="ch-h">It inhales<br><em>right behind you.</em></h2>
+          <p>Process air intakes replace the rear side windows, so the flat-six draws its air (and its noise) beside your ears.</p>
+        </div>
+        <div class="chapter" data-ch="2">
+          <span class="ch-n mono">03 / Wing</span>
+          <h2 class="ch-h">Swan-neck,<br><em>straight from racing.</em></h2>
+          <p>A fixed swan-neck rear wing on aluminium supports, a principle taken from the 911 RSR GT race car.</p>
+        </div>
+      </div>
+
+      <div class="fcard" data-at="0.08" data-depth="1.4" style="--x:62%;--y:18%">
+        <img src="img/p02.webp" alt="">
+        <div><span class="mono">Downforce</span><b>+25%</b><small>vs 718 GT4, Performance mode</small></div>
+      </div>
+      <div class="fcard" data-at="0.13" data-depth="0.7" style="--x:74%;--y:62%">
+        <div><span class="mono">Engine</span><b>4.0 L flat-six</b><small>Naturally aspirated, from the 911 GT3 Cup</small></div>
+      </div>
+      <div class="fcard" data-at="0.40" data-depth="1.1" style="--x:66%;--y:14%">
+        <img src="img/p12.webp" alt="">
+        <div><span class="mono">Power</span><b>500 PS</b><small>368 kW at 8,400 rpm</small></div>
+      </div>
+      <div class="fcard" data-at="0.45" data-depth="0.6" style="--x:78%;--y:66%">
+        <div><span class="mono">Redline</span><b>9,000 rpm</b><small>450 Nm at 6,750 rpm</small></div>
+      </div>
+      <div class="fcard" data-at="0.70" data-depth="1.3" style="--x:64%;--y:16%">
+        <img src="img/p10.webp" alt="">
+        <div><span class="mono">Kerb weight</span><b>1,415 kg</b><small>2.83 kg per PS</small></div>
+      </div>
+      <div class="fcard" data-at="0.75" data-depth="0.8" style="--x:76%;--y:64%">
+        <div><span class="mono">Ride height</span><b>~30 mm lower</b><small>than the 718 GT4</small></div>
+      </div>
+
+      <div class="drive-progress mono" aria-hidden="true"><span>01</span><i><b></b></i><span>03</span></div>
+    </div>
+  </section>
+
+  <!-- 03 COLOURS: variant switcher, gradient stage, 3D particles -->
+  <section id="colours" class="colours">
+    <div class="colours-pin">
+      <div class="c-top">
+        <p class="eyebrow mono">Pick your paint</p>
+        <h2 class="c-name" aria-live="polite"><span class="c-name-in">Guards<br>Red</span></h2>
+        <p class="c-desc">The classic. Loud before it even starts.</p>
+      </div>
+      <div class="c-specs">
+        <div><span class="mono">Engine</span><b>4.0 L flat-six</b><small>Free-revving to 9,000 rpm</small></div>
+        <div><span class="mono">Gearbox</span><b>7-speed PDK</b><small>Paddles or the new selector lever</small></div>
+        <div><span class="mono">0–100 km/h</span><b>3.4 s</b><small>Top speed 315 km/h</small></div>
+      </div>
+      <div class="swatches" role="tablist" aria-label="Paint colour">
+        <button class="sw is-on" role="tab" aria-selected="true" data-i="0" style="--c:#b8101f"><img src="img/p07.webp" alt=""><span>Guards Red</span></button>
+        <button class="sw" role="tab" aria-selected="false" data-i="1" style="--c:#2f9e44"><img src="img/p01.webp" alt=""><span>Python Green</span></button>
+        <button class="sw" role="tab" aria-selected="false" data-i="2" style="--c:#2350c8"><img src="img/p03.webp" alt=""><span>Shark Blue</span></button>
+        <button class="sw" role="tab" aria-selected="false" data-i="3" style="--c:#efc000"><img src="img/p04.webp" alt=""><span>Racing Yellow</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MOOD: scroll-scattered photo collage -->
+  <section id="mood" class="mood">
+    <div class="mood-pin">
+      <div class="collage" aria-hidden="true">
+        <img src="img/p05.webp" alt="" style="--tx:-38vw;--ty:-26vh;--r:-9deg">
+        <img src="img/p09.webp" alt="" style="--tx:34vw;--ty:-28vh;--r:7deg">
+        <img src="img/p13.webp" alt="" style="--tx:-30vw;--ty:24vh;--r:6deg">
+        <img src="img/p06.webp" alt="" style="--tx:31vw;--ty:25vh;--r:-6deg">
+        <img src="img/p11.webp" alt="" style="--tx:-8vw;--ty:-36vh;--r:3deg">
+        <img src="img/p14.webp" alt="" style="--tx:10vw;--ty:35vh;--r:-4deg">
+        <img src="img/p12.webp" alt="" style="--tx:-44vw;--ty:-1vh;--r:-3deg">
+        <img src="img/p02.webp" alt="" style="--tx:43vw;--ty:1vh;--r:4deg">
+      </div>
+      <div class="mood-copy">
+        <p class="eyebrow mono">Track · Road · Weissach</p>
+        <h2 class="mood-h split">What are you in the mood for?</h2>
+        <div class="chips">
+          <a href="#performance" class="chip">Track day</a>
+          <a href="#gallery" class="chip">Mountain road</a>
+          <a href="#weissach" class="chip">Weissach spec</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 WEISSACH: pastel tiles -->
+  <section id="weissach" class="weissach">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow mono">Optional</p>
+        <h2 class="split">The Weissach Package</h2>
+        <p class="sec-sub">Named after Porsche's R&amp;D centre. Every part takes weight off the car or makes it look like it came out of the motorsport department.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile" style="--t:#e7e1f3"><img src="img/p05.webp" alt="Purple GT4 RS with carbon bonnet"><div><span class="mono">01 · Carbon weave</span><h3>Bonnet to wing</h3><p>Front lid, process and cooling air intakes, airbox cover, mirror tops and rear wing in exposed carbon weave.</p></div></article>
+        <article class="tile" style="--t:#dcefe2"><img src="img/p13.webp" alt="Rear of a GT4 RS"><div><span class="mono">02 · Titanium</span><h3>935-style tailpipes</h3><p>Titanium tailpipes that echo the Porsche 935, plus a bolted-in titanium roll cage behind the seats.</p></div></article>
+        <article class="tile" style="--t:#f5ead3"><img src="img/p04.webp" alt="Yellow GT4 RS Weissach"><div><span class="mono">03 · Magnesium</span><h3>20" forged wheels</h3><p>Forged magnesium wheels are an optional extra with the package, in place of the forged aluminium set.</p></div></article>
+        <article class="tile" style="--t:#f3dede"><img src="img/p08.webp" alt="Green GT4 RS Weissach"><div><span class="mono">04 · Race-Tex</span><h3>Inside, too</h3><p>Race-Tex on the upper dashboard and a large Porsche script in the rear window.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 PERFORMANCE: dark, counters + rev bar -->
+  <section id="performance" class="perf">
+    <div class="wrap">
+      <div class="sec-head light">
+        <p class="eyebrow mono">Nürburgring Nordschleife · 20.6 km</p>
+        <h2 class="lap"><span class="count" data-to="7:04.511">7:04.511</span></h2>
+        <p class="sec-sub">23.6 seconds faster than the 718 Cayman GT4, on optional Michelin Pilot Sport Cup 2 R tyres.</p>
+      </div>
+      <div class="rev" aria-label="Rev counter to 9,000 rpm">
+        <div class="rev-track"><div class="rev-fill"></div><div class="rev-red"></div></div>
+        <div class="rev-scale mono"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+        <div class="rev-read mono"><b class="rpm">0</b> rpm</div>
+      </div>
+      <div class="stats">
+        <div><b><span class="count" data-to="3.4" data-dec="1">3.4</span> s</b><span>0–100 km/h</span></div>
+        <div><b><span class="count" data-to="10.9" data-dec="1">10.9</span> s</b><span>0–200 km/h</span></div>
+        <div><b><span class="count" data-to="315">315</span></b><span>km/h top speed (closed circuit)</span></div>
+        <div><b><span class="count" data-to="450">450</span> Nm</b><span>at 6,750 rpm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 GALLERY: filter chips + card row -->
+  <section id="gallery" class="gallery">
+    <div class="wrap">
+      <div class="sec-head row-head">
+        <div>
+          <p class="eyebrow mono">Spotted in the wild</p>
+          <h2 class="split">Gallery</h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter gallery">
+          <button class="chip is-on" data-f="all">All</button>
+          <button class="chip" data-f="weissach">Weissach</button>
+          <button class="chip" data-f="rear">Wing &amp; rear</button>
+          <button class="chip" data-f="race">Race</button>
+        </div>
+      </div>
+      <div class="cards">
+        <figure class="card" data-tags="weissach"><img src="img/p08.webp" alt="Green GT4 RS with Weissach package" loading="lazy"><figcaption><b>Weissach, in green</b><span>Carbon bonnet, gold wheels</span></figcaption></figure>
+        <figure class="card" data-tags="rear"><img src="img/p06.webp" alt="Rear of a red GT4 RS" loading="lazy"><figcaption><b>Guards Red</b><span>Swan-neck wing</span></figcaption></figure>
+        <figure class="card" data-tags="weissach"><img src="img/p05.webp" alt="Purple GT4 RS" loading="lazy"><figcaption><b>Paint to Sample</b><span>Purple with carbon</span></figcaption></figure>
+        <figure class="card" data-tags="race"><img src="img/p11.webp" alt="GT4 RS Clubsport race car" loading="lazy"><figcaption><b>Clubsport</b><span>Same engine, racing spec</span></figcaption></figure>
+        <figure class="card" data-tags="rear"><img src="img/p09.webp" alt="Orange GT4 RS rear at a show" loading="lazy"><figcaption><b>Manthey kit</b><span>On show in Essen</span></figcaption></figure>
+        <figure class="card" data-tags="weissach"><img src="img/p04.webp" alt="Yellow GT4 RS" loading="lazy"><figcaption><b>Racing Yellow</b><span>Weissach Package</span></figcaption></figure>
+        <figure class="card" data-tags="rear"><img src="img/p10.webp" alt="Silver GT4 RS rear" loading="lazy"><figcaption><b>GT Silver</b><span>Titanium tailpipes</span></figcaption></figure>
+        <figure class="card" data-tags="weissach"><img src="img/p01.webp" alt="Python Green GT4 RS" loading="lazy"><figcaption><b>Python Green</b><span>Front three-quarter</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CTA BANNER -->
+  <section id="cta" class="cta">
+    <div class="banner">
+      <div class="b-copy">
+        <h2 class="b-h">Built for<br>9,000 rpm.</h2>
+        <p>Book a test drive or spec your own at your nearest Porsche Centre.</p>
+        <div class="row">
+          <a href="#cta" class="pill light demo-only">Book a test drive</a>
+          <a href="#cta" class="pill outline demo-only">Find a Porsche Centre</a>
+        </div>
+      </div>
+      <img class="b-car" src="img/p06.webp" alt="Red Cayman GT4 RS from behind">
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="disclaimer"><b>Unofficial demo concept by Hatch Dev. Not affiliated with Porsche AG.</b></p>
+    <p class="small">Porsche, Cayman, 718, GT4 RS and Weissach are trademarks of Dr. Ing. h.c. F. Porsche AG, used here only to describe the car. Figures come from Porsche Newsroom press material. Fuel consumption combined (WLTP): 13.0 l/100 km; CO₂ combined 295 g/km.</p>
+    <details class="credits">
+      <summary>Credits &amp; licences</summary>
+      <p>3D model: “2022 Porsche 718 Cayman GT4 RS” by Ddiaz Design (<a href="https://skfb.ly/prEsI" target="_blank" rel="noopener">skfb.ly/prEsI</a>), Creative Commons licence with attribution, used non-commercially. Recoloured and re-lit, with the glass and paint materials replaced.</p>
+      <p>Photos (Wikimedia Commons): Calreyn88 (CC BY-SA 4.0), MrWalkr (CC BY-SA 4.0), Matti Blume (CC BY-SA 4.0), OWS Photography (CC BY 4.0), Charles from Port Chester, New York (CC BY 2.0). Resized and cropped. Full list is in <a href="CREDITS.md" target="_blank">CREDITS.md</a>.</p>
+      <p>Fonts: Archivo, Instrument Serif, JetBrains Mono (SIL Open Font License). Libraries: three.js (MIT), GSAP + ScrollTrigger + Flip (GSAP standard licence), Lenis (MIT).</p>
+    </details>
+    <p class="small made">Designed &amp; built by <b>Hatch Dev</b>.</p>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite">Demo concept: bookings aren't live.</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

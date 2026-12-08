@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loading…</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/vendor/lenis.css">
+<link rel="stylesheet" href="kit/style.css">
+<link rel="stylesheet" href="site.css">
+<script type="importmap">{"imports":{"three":"./kit/vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="kit-root"></div>
+<noscript><p style="padding:40px">This site needs JavaScript for its 3D scenes.</p></noscript>
+<script src="kit/vendor/gsap.min.js"></script>
+<script src="kit/vendor/ScrollTrigger.min.js"></script>
+<script src="kit/vendor/Flip.min.js"></script>
+<script src="kit/vendor/lenis.min.js"></script>
+<script type="module">
+  import config from './site.config.js';
+  import { start } from './kit/kit.js';
+  start(config);
+</script>
+</body>
+</html>
